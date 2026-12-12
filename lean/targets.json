@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024221-6B20-ExactElementarySymmetricRealignmentMaxima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all natural numbers $m,n,\\ell$ with $2\\le m\\le n$ and $2\\le\\ell\\le m^2$, determine both exact maxima\n$$\n\\begin{aligned}\nB_\\ell(m,n)&=\\max_{\\rho\\in D_s(m,n)} f_\\ell(s(R(\\rho))),\\\\\n\\widetilde B_\\ell(m,n)&=\\max_{\\substack{\\rho\\in D(m,n)\\\\ \\sum_{i=1}^{m^2}s_i(R(\\rho))\\le1}} f_\\ell(s(R(\\rho))).\n\\end{aligned}\n$$\nTheorem 2.3 gives $\\widetilde B_\\ell(m,n)=f_\\ell(\\alpha,\\beta,\\ldots,\\beta)$ with $\\alpha=1/\\sqrt{mn}$ and $\\beta=(1-\\alpha)/(m^2-1)$ when $m\\le n\\le m^3-m/2$. For $n\\ge m^3$ it gives $\\widetilde B_\\ell(m,n)=\\binom{m^2}{\\ell}(1/m^2)^\\ell$. Theorem 2.4 also gives $B_\\ell(m,m)=\\widetilde B_\\ell(m,m)$ and hence the same exact value in equal dimensions.\n\nGive exact values for the cases left by these formulas, namely $B_\\ell(m,n)$ for $m<n$ and $\\widetilde B_\\ell(m,n)$ for $m^3-m/2<n<m^3$. A complete solution must give formulas or an exact evaluation rule in terms of the parameters for both maxima. The Lean target checks that each proposed value is attained and bounds the corresponding objective on its full feasible set.",
+          "title": "Exact elementary symmetric maxima for realigned quantum states",
+          "value": "Determines the sharp separability bounds for the elementary symmetric functions of the realignment singular values, and quantifies their difference from the corresponding bounds under the trace norm criterion."
+        },
+        "zh": {
+          "statement": "对每组满足 $2\\le m\\le n$ 和 $2\\le\\ell\\le m^2$ 的自然数 $m,n,\\ell$，求下列两个最大值的精确值：\n$$\n\\begin{aligned}\nB_\\ell(m,n)&=\\max_{\\rho\\in D_s(m,n)} f_\\ell(s(R(\\rho))),\\\\\n\\widetilde B_\\ell(m,n)&=\\max_{\\substack{\\rho\\in D(m,n)\\\\ \\sum_{i=1}^{m^2}s_i(R(\\rho))\\le1}} f_\\ell(s(R(\\rho))).\n\\end{aligned}\n$$\n定理 2.3 给出两段答案。当 $m\\le n\\le m^3-m/2$ 时，$\\widetilde B_\\ell(m,n)=f_\\ell(\\alpha,\\beta,\\ldots,\\beta)$，其中 $\\alpha=1/\\sqrt{mn}$、$\\beta=(1-\\alpha)/(m^2-1)$。当 $n\\ge m^3$ 时，$\\widetilde B_\\ell(m,n)=\\binom{m^2}{\\ell}(1/m^2)^\\ell$。定理 2.4 给出 $B_\\ell(m,m)=\\widetilde B_\\ell(m,m)$，因而也确定了等维情形下的两个值。\n\n求这些公式尚未覆盖的精确值，即 $m<n$ 时的 $B_\\ell(m,n)$，以及 $m^3-m/2<n<m^3$ 时的 $\\widetilde B_\\ell(m,n)$。完整解答须用这些参数给出两个最大值的公式或精确求值方法。Lean 目标验证每个候选值均可达到，且对相应可行集合上的所有目标函数值构成上界。",
+          "title": "量子态重排奇异值初等对称函数的精确最大值",
+          "value": "确定重排奇异值的初等对称函数在可分态上的最优界，并量化该界与相应迹范数约束下最优界之间的差距。"
+        }
+      },
+      "source": {
+        "authors": [
+          "C. Lupo",
+          "P. Aniello",
+          "A. Scardicchio"
+        ],
+        "locator": "Problem One in Section One, page four, of the fixed second arXiv version of A note on the realignment criterion. The definitions are on pages two and three. The conclusion on page ten describes the partial answer.",
+        "path": "README.md",
+        "prior_credit": "Li, Poon and Sze attribute the question to Lupo, Aniello and Scardicchio in their 2008 paper. Li, Poon and Sze give exact values for the trace-norm-constrained maximum below and above the exceptional dimension range in Theorem Two Point Three, and for both maxima in equal dimensions in Theorem Two Point Four. Their remark on page nine records the first exceptional dimension pair. Trureturing contributors later established the strict comparison in unequal dimensions.",
+        "revision": "c1ec5c476adf9f0f90559d357de3bfb42c5bde2e",
+        "sha256": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625"
+      },
+      "state": "preparing",
+      "target_digest": "2779f84885b935675955af1ea5afdb6dc08950795c2ed76932da435046959bff"
+    }
+  }
 }
