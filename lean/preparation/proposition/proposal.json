@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the standard product basis on $\\mathbb C^m\\otimes\\mathbb C^n$. Write $D(m,n)$ for the positive semidefinite complex matrices on this space with trace one.",
+      "id": "density",
+      "lean_fragment": "  let isDensity {ι : Type} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=\n    ρ.PosSemidef ∧ ρ.trace = 1\n  let State (m n : ℕ) := Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D_s(m,n)$ for the separable states, the finite convex combinations of $\\sigma\\otimes\\tau$ with $\\sigma$ and $\\tau$ local density matrices.",
+      "id": "separable",
+      "lean_fragment": "  let isSeparable {m n : ℕ} (ρ : State m n) : Prop :=\n    ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Matrix (Fin m) (Fin m) ℂ)\n      (τ : Fin k → Matrix (Fin n) (Fin n) ℂ),\n      (∀ i, 0 < p i) ∧\n      (∑ i, p i) = 1 ∧\n      (∀ i, isDensity (σ i) ∧ isDensity (τ i)) ∧\n      ρ = ∑ i, (p i : ℂ) • ((fun (a, b) (c, d) => σ i a c * τ i b d) : State m n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\rho\\in D(m,n)$, define $R(\\rho)_{(i,j),(a,b)}=\\rho_{(i,a),(j,b)}$. For an $m^2$ by $n^2$ matrix $A$",
+      "id": "realignment",
+      "lean_fragment": "    let R : Matrix (Fin m × Fin m) (Fin n × Fin n) ℂ :=\n      fun (i, j) (a, b) => ρ (i, a) (j, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $m^2$ by $n^2$ matrix $A$, write $s(A)=(s_1(A),\\ldots,s_{m^2}(A))$ for its singular values in nonincreasing order, including zeros and counting multiplicities. Their sum is its trace norm.",
+      "id": "spectrum",
+      "lean_fragment": "  let singularValues {m n : ℕ} (ρ : State m n) :\n      Fin (Fintype.card (Fin m × Fin m)) → ℝ :=\n    let R : Matrix (Fin m × Fin m) (Fin n × Fin n) ℂ :=\n      fun (i, j) (a, b) => ρ (i, a) (j, b)\n    let h := R.posSemidef_self_mul_conjTranspose.isHermitian\n    fun i => Real.sqrt (h.eigenvalues₀ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real vector $s$ of this length, put\n$$\nf_\\ell(s)=\\sum_{1\\le i_1<\\cdots<i_\\ell\\le m^2}\\prod_{j=1}^{\\ell}s_{i_j}.",
+      "id": "objective",
+      "lean_fragment": "  let objective {m n : ℕ} (ell : ℕ) (ρ : State m n) : ℝ :=\n    (Finset.univ.val.map (singularValues ρ)).esymm ell",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all natural numbers $m,n,\\ell$ with $2\\le m\\le n$ and $2\\le\\ell\\le m^2$, determine both exact maxima",
+      "id": "quantified-candidates",
+      "lean_fragment": "  ∃ (separableMaximum traceNormMaximum : ℕ → ℕ → ℕ → ℝ),\n    ∀ (m n ell : ℕ), 2 ≤ m → m ≤ n → 2 ≤ ell → ell ≤ m ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_\\ell(m,n)&=\\max_{\\rho\\in D_s(m,n)} f_\\ell(s(R(\\rho))),",
+      "id": "separable-maximum",
+      "lean_fragment": "      IsGreatest {x : ℝ | ∃ ρ : State m n,\n        isDensity ρ ∧ isSeparable ρ ∧ objective ell ρ = x} (separableMaximum m n ell) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widetilde B_\\ell(m,n)&=\\max_{\\substack{\\rho\\in D(m,n)\\\\ \\sum_{i=1}^{m^2}s_i(R(\\rho))\\le1}} f_\\ell(s(R(\\rho))).",
+      "id": "trace-norm-maximum",
+      "lean_fragment": "      IsGreatest {x : ℝ | ∃ ρ : State m n,\n        isDensity ρ ∧ (∑ i, singularValues ρ i) ≤ 1 ∧ objective ell ρ = x}\n        (traceNormMaximum m n ell)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1ec5c476adf9f0f90559d357de3bfb42c5bde2e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies both candidate maxima by attainable values and global upper bounds. A complete numerical answer to the source question must give explicit formulas or an exact evaluation rule.",
+      "credit": "Li, Poon and Sze attribute the two questions to the 2008 paper by Lupo, Aniello and Scardicchio. Li, Poon and Sze give partial exact formulas. The cited Trureturing result answers the separate strict comparison in unequal dimensions.",
+      "motivation": "Elementary symmetric functions of realignment singular values may detect entanglement beyond the trace norm test. The two exact maxima would give sharp bounds for separable states and for the states admitted by the trace norm test.",
+      "statement": "For all natural numbers $m,n,\\ell$ with $2\\le m\\le n$ and $2\\le\\ell\\le m^2$, determine both exact maxima\n$$\n\\begin{aligned}\nB_\\ell(m,n)&=\\max_{\\rho\\in D_s(m,n)} f_\\ell(s(R(\\rho))),\\\\\n\\widetilde B_\\ell(m,n)&=\\max_{\\substack{\\rho\\in D(m,n)\\\\ \\sum_{i=1}^{m^2}s_i(R(\\rho))\\le1}} f_\\ell(s(R(\\rho))).\n\\end{aligned}\n$$\nTheorem 2.3 gives $\\widetilde B_\\ell(m,n)=f_\\ell(\\alpha,\\beta,\\ldots,\\beta)$ with $\\alpha=1/\\sqrt{mn}$ and $\\beta=(1-\\alpha)/(m^2-1)$ when $m\\le n\\le m^3-m/2$. For $n\\ge m^3$ it gives $\\widetilde B_\\ell(m,n)=\\binom{m^2}{\\ell}(1/m^2)^\\ell$. Theorem 2.4 also gives $B_\\ell(m,m)=\\widetilde B_\\ell(m,m)$ and hence the same exact value in equal dimensions.\n\nGive exact values for the cases left by these formulas, namely $B_\\ell(m,n)$ for $m<n$ and $\\widetilde B_\\ell(m,n)$ for $m^3-m/2<n<m^3$. A complete solution must give formulas or an exact evaluation rule in terms of the parameters for both maxima. The Lean target checks that each proposed value is attained and bounds the corresponding objective on its full feasible set.",
+      "title": "Exact elementary symmetric maxima for realigned quantum states"
+    },
+    "zh": {
+      "contribution": "Lean 命题用可达性及全域上界刻画两个候选最大值。回答原论文的求值问题还须提供具体公式或精确求值方法。",
+      "credit": "Li、Poon 与 Sze 在二零一一年论文中将两项提问归于 Lupo、Aniello 与 Scardicchio 的二零零八年论文。Li、Poon 与 Sze 给出部分精确公式，所引 Trureturing 定理解决独立第二问的不等维严格比较。",
+      "motivation": "重排奇异值的初等对称函数可用于检验迹范数判据未能检出的纠缠。两类精确最大值分别给出可分态和满足重排迹范数约束的密度矩阵的最优界限。",
+      "statement": "对每组满足 $2\\le m\\le n$ 和 $2\\le\\ell\\le m^2$ 的自然数 $m,n,\\ell$，求下列两个最大值的精确值：\n$$\n\\begin{aligned}\nB_\\ell(m,n)&=\\max_{\\rho\\in D_s(m,n)} f_\\ell(s(R(\\rho))),\\\\\n\\widetilde B_\\ell(m,n)&=\\max_{\\substack{\\rho\\in D(m,n)\\\\ \\sum_{i=1}^{m^2}s_i(R(\\rho))\\le1}} f_\\ell(s(R(\\rho))).\n\\end{aligned}\n$$\n定理 2.3 给出两段答案。当 $m\\le n\\le m^3-m/2$ 时，$\\widetilde B_\\ell(m,n)=f_\\ell(\\alpha,\\beta,\\ldots,\\beta)$，其中 $\\alpha=1/\\sqrt{mn}$、$\\beta=(1-\\alpha)/(m^2-1)$。当 $n\\ge m^3$ 时，$\\widetilde B_\\ell(m,n)=\\binom{m^2}{\\ell}(1/m^2)^\\ell$。定理 2.4 给出 $B_\\ell(m,m)=\\widetilde B_\\ell(m,m)$，因而也确定了等维情形下的两个值。\n\n求这些公式尚未覆盖的精确值，即 $m<n$ 时的 $B_\\ell(m,n)$，以及 $m^3-m/2<n<m^3$ 时的 $\\widetilde B_\\ell(m,n)$。完整解答须用这些参数给出两个最大值的公式或精确求值方法。Lean 目标验证每个候选值均可达到，且对相应可行集合上的所有目标函数值构成上界。",
+      "title": "量子态重排奇异值初等对称函数的精确最大值"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024221-6B20-ExactElementarySymmetricRealignmentMaxima",
+  "review_scope": {
+    "boundary_cases": "Equal dimensions, the highest order and equality at trace norm one are included. The exceptional dimension interval in the manuscript is open at both ends.",
+    "correspondence": {
+      "conclusion": "The target requires each candidate value to be attained and to bound every objective value in its feasible set. The manuscript separately requires an explicit formula or exact evaluation rule.",
+      "correspondence": "The objective values obtained from the paper’s realizable spectra are the image of the associated feasible matrices under the same symmetric objective.",
+      "definitions": "Density, finite tensor-product mixtures, product-basis realignment, the row Gram spectrum and the elementary symmetric objective follow pages two and three.",
+      "hypotheses": "The natural dimensions are at least two and ordered. The natural order runs from two to the square of the smaller dimension, inclusive.",
+      "reviewer": "site-review-fussUQHb0PJ9XzMrcX8glGPTB-iE2PBXzeTbFeV-mMM",
+      "scope": "The full original domain includes both published partial-formula regions. The cited fixed Trureturing theorem concerns the separate question about the strict comparison.",
+      "source_statement": "Problem One on page four of the fixed Li, Poon and Sze preprint asks for the actual values of the two maxima defined on page three."
+    },
+    "dependencies": "The target relies on Mathlib for matrix predicates, eigenspectra, elementary symmetric functions and greatest elements. The known partial formulas and strict comparison are contextual references.",
+    "domains": "Density matrices are complex and finite dimensional. Singular values, their sum, the symmetric objective and the two candidate extrema are real.",
+    "nonvacuity": "A standard basis product projector belongs to both feasible sets and its realignment has unit trace norm. Each objective image therefore contains a real value.",
+    "preparer": "site-publication-c1ec5c476adf9f0f90559d357de3bfb42c5bde2e",
+    "reviewer": "site-review-fussUQHb0PJ9XzMrcX8glGPTB-iE2PBXzeTbFeV-mMM",
+    "source_sha256": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625",
+    "target_digest": "2779f84885b935675955af1ea5afdb6dc08950795c2ed76932da435046959bff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. Lupo",
+      "P. Aniello",
+      "A. Scardicchio"
+    ],
+    "locator": "Problem One in Section One, page four, of the fixed second arXiv version of A note on the realignment criterion. The definitions are on pages two and three. The conclusion on page ten describes the partial answer.",
+    "path": "README.md",
+    "prior_credit": "Li, Poon and Sze attribute the question to Lupo, Aniello and Scardicchio in their 2008 paper. Li, Poon and Sze give exact values for the trace-norm-constrained maximum below and above the exceptional dimension range in Theorem Two Point Three, and for both maxima in equal dimensions in Theorem Two Point Four. Their remark on page nine records the first exceptional dimension pair. Trureturing contributors later established the strict comparison in unequal dimensions.",
+    "revision": "c1ec5c476adf9f0f90559d357de3bfb42c5bde2e",
+    "sha256": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625"
+  },
+  "source_digest": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625",
+  "sources": {
+    "README.md": {
+      "sha256": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let isDensity {ι : Type} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=\n    ρ.PosSemidef ∧ ρ.trace = 1\n  let State (m n : ℕ) := Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ\n  let isSeparable {m n : ℕ} (ρ : State m n) : Prop :=\n    ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Matrix (Fin m) (Fin m) ℂ)\n      (τ : Fin k → Matrix (Fin n) (Fin n) ℂ),\n      (∀ i, 0 < p i) ∧\n      (∑ i, p i) = 1 ∧\n      (∀ i, isDensity (σ i) ∧ isDensity (τ i)) ∧\n      ρ = ∑ i, (p i : ℂ) • ((fun (a, b) (c, d) => σ i a c * τ i b d) : State m n)\n  let singularValues {m n : ℕ} (ρ : State m n) :\n      Fin (Fintype.card (Fin m × Fin m)) → ℝ :=\n    let R : Matrix (Fin m × Fin m) (Fin n × Fin n) ℂ :=\n      fun (i, j) (a, b) => ρ (i, a) (j, b)\n    let h := R.posSemidef_self_mul_conjTranspose.isHermitian\n    fun i => Real.sqrt (h.eigenvalues₀ i)\n  let objective {m n : ℕ} (ell : ℕ) (ρ : State m n) : ℝ :=\n    (Finset.univ.val.map (singularValues ρ)).esymm ell\n  ∃ (separableMaximum traceNormMaximum : ℕ → ℕ → ℕ → ℝ),\n    ∀ (m n ell : ℕ), 2 ≤ m → m ≤ n → 2 ≤ ell → ell ≤ m ^ 2 →\n      IsGreatest {x : ℝ | ∃ ρ : State m n,\n        isDensity ρ ∧ isSeparable ρ ∧ objective ell ρ = x} (separableMaximum m n ell) ∧\n      IsGreatest {x : ℝ | ∃ ρ : State m n,\n        isDensity ρ ∧ (∑ i, singularValues ρ i) ≤ 1 ∧ objective ell ρ = x}\n        (traceNormMaximum m n ell)\n",
+    "state": "preparing",
+    "target_digest": "2779f84885b935675955af1ea5afdb6dc08950795c2ed76932da435046959bff"
+  },
+  "target_id": "proposition"
+}

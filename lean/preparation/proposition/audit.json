@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness includes singular matrices, so pure states remain admissible.",
+      "clause": "density",
+      "conclusion": "Both candidate extrema range over positive semidefinite normalized complex matrices.",
+      "definitions": "Positive semidefiniteness and unit trace are the two defining conjuncts for a complex square matrix.",
+      "dependencies": "Mathlib supplies the finite matrices, trace and positive semidefiniteness used in the definition.",
+      "hypotheses": "The global matrix row and column indices are both pairs from the two local finite index sets.",
+      "nonvacuity": "A projector onto a standard basis vector has nonnegative quadratic form and trace one.",
+      "quantifiers": "The density condition is used on each global witness and on every local factor in a separable witness.",
+      "scope_and_credit": "The opening density definitions in Section One on page two give the same conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conventional zero weights can be removed from a finite convex combination, giving the positive weights in the source and in Lean.",
+      "clause": "separable",
+      "conclusion": "The weighted sum equals the state, so this is precisely the finite convex combination required by separability.",
+      "definitions": "The entrywise product of the local matrix entries is their tensor product in the standard product basis.",
+      "dependencies": "The finite sum uses real weights cast to complex scalars acting on the tensor-product matrices.",
+      "hypotheses": "Each weight is positive, the weights sum to one and every local factor is a density matrix.",
+      "nonvacuity": "A single local pair with weight one is admissible. The empty family cannot have unit total weight.",
+      "quantifiers": "For each separable density matrix the representation uses finitely many real weights and local tensor pairs.",
+      "scope_and_credit": "The separability definition and finite product decomposition appear on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are the square of the first dimension many rows and the square of the second dimension many columns, including the square case.",
+      "clause": "realignment",
+      "conclusion": "The matrix entry in the specified row and column of the original state becomes the corresponding entry of the row-vectorized block.",
+      "definitions": "The first subsystem supplies the two row indices of realignment and the second subsystem supplies the two column indices.",
+      "dependencies": "The change of indices acts on complex matrix entries and requires only the product-basis representation.",
+      "hypotheses": "The standard basis identifies the density matrix with a matrix indexed by a pair of local indices on each axis.",
+      "nonvacuity": "The formula defines every realignment entry even when the source state has rank one.",
+      "quantifiers": "The entry formula defines realignment for each state at all pairs of row and column indices.",
+      "scope_and_credit": "Page two defines realignment by row-wise vectorization and page three illustrates that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zeros remain in the spectrum, and the same Gram construction applies in the square case.",
+      "clause": "spectrum",
+      "conclusion": "The full spectrum, with multiplicities, gives the trace norm sum and the symmetric objective independently of its enumeration.",
+      "definitions": "The real singular values are the nonnegative square roots of the eigenvalues of the realignment times its conjugate transpose.",
+      "dependencies": "Mathlib supplies the positive semidefinite row Gram matrix and its finite Hermitian eigenvalue list.",
+      "hypotheses": "The ordered dimensions ensure that the row count is the smaller rectangular dimension.",
+      "nonvacuity": "Every permitted dimension yields at least four row indices, including for states with rank-one realignment.",
+      "quantifiers": "An eigenvalue index runs over the entire cardinality of the row index set for each state.",
+      "scope_and_credit": "The spectrum length and the sum constraint follow the definitions on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the highest order the objective is the product of all occurrences, including any zeros.",
+      "clause": "objective",
+      "conclusion": "The resulting objective equals the source elementary symmetric sum over strictly increasing position indices.",
+      "definitions": "The mapped multiset represents one occurrence per singular index. The elementary symmetric operation sums products of distinct occurrence positions.",
+      "dependencies": "The full finite index multiset is mapped to the singular values and evaluated using Mathlib elementary symmetric functions.",
+      "hypotheses": "The order is bounded by the spectrum cardinality and the spectrum includes all zero or repeated values.",
+      "nonvacuity": "The objective is defined on product states as well as on states with a full-rank realignment.",
+      "quantifiers": "One real objective value is assigned for every state and every permitted order.",
+      "scope_and_credit": "Page three defines the symmetric objective identically for the two feasibility domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality of the two dimensions and the largest order remain allowed. Dimension one would have no admissible order.",
+      "clause": "quantified-candidates",
+      "conclusion": "The target validates candidates through greatest-element conditions. The manuscript requires specification of the actual values as part of the answer.",
+      "definitions": "The two functions name the candidate maxima for the separable and trace norm constrained images respectively.",
+      "dependencies": "The quantified functions provide real values to the two predicates defined using the common objective.",
+      "hypotheses": "The smaller dimension and order are at least two, the first dimension is at most the second, and order is bounded by the square of the first dimension.",
+      "nonvacuity": "Both obligations apply at dimension two on each side and order two. Candidate values outside the admissible parameter domain are unconstrained.",
+      "quantifiers": "Two real-valued functions of three natural parameters are proposed and both obligations apply to every admissible triple.",
+      "scope_and_credit": "The domain follows page three and the request for two exact values is the separate Problem One on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure product states, mixed product states and convex mixtures all fall in the separable domain.",
+      "clause": "separable-maximum",
+      "conclusion": "The membership conjunct gives attainment and the order conjunct gives an upper bound on the whole separable feasible set.",
+      "definitions": "Membership in that objective image means the real value is achieved by the separable density matrix quantified in the set definition.",
+      "dependencies": "The clause uses the density, separability, realignment spectrum and elementary symmetric objective definitions.",
+      "hypotheses": "The state must be positive semidefinite with trace one and have a finite convex decomposition into local product states.",
+      "nonvacuity": "A standard basis product projector gives a feasible witness and a real objective value in every allowed dimension.",
+      "quantifiers": "The first candidate must be the greatest element of the separable objective image at every admissible parameter triple.",
+      "scope_and_credit": "Theorem Two Point Four gives the equal-dimension value of this Problem One maximum. The manuscript asks for the remaining unequal-dimension values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "States on the trace norm boundary are included. The exceptional dimension thresholds in the manuscript use ordinary division.",
+      "clause": "trace-norm-maximum",
+      "conclusion": "The membership conjunct gives an attaining feasible state and the order conjunct bounds every feasible objective value.",
+      "definitions": "The objective image uses the same symmetric function on states whose realignment singular values sum to at most one.",
+      "dependencies": "The clause relies on the complete singular spectrum for the trace norm and for the common symmetric objective.",
+      "hypotheses": "The state is positive semidefinite with trace one and the trace norm inequality is the only added feasibility constraint in this branch.",
+      "nonvacuity": "The realignment of a standard basis product projector has one unit singular value and all others zero, so that state is feasible.",
+      "quantifiers": "The second candidate must be the greatest element of the trace norm constrained objective image at every admissible triple.",
+      "scope_and_credit": "Theorem Two Point Three gives the stated partial values of this Problem One maximum. The cited fixed proof establishes the separate Problem Two comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f9a79b44bb025288c9cccde7cf08572fcd85dd82dc77c74c5f663272e19d580",
+  "repository": "lean4human/L4H-20261212-024221-6B20-ExactElementarySymmetricRealignmentMaxima",
+  "reviewer_operation": "site-review-fussUQHb0PJ9XzMrcX8glGPTB-iE2PBXzeTbFeV-mMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed 2011 preprint gives the definitions and both extrema on pages two and three and explicitly poses Problem One on page four, separately from Problem Two. The eight clause anchors check the objects, dimensions, parameter order, feasibility conditions and both directions of each greatest-element specification. The matrix images equal the objective values on the corresponding realizable spectra. The known ranges and exceptional interval follow Theorems Two Point Three and Two Point Four and the conclusion. The manuscript requires exact values and states the verification role of Lean. The existential target can also be satisfied by an existence argument, which leaves the source numerical question open. The attribution on page four names the authors of the 2008 paper listed on page eleven. The fixed strict-gap declaration supports the separately numbered Problem Two in unequal dimensions.",
+  "source_digest": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625",
+  "target_id": "proposition"
+}
