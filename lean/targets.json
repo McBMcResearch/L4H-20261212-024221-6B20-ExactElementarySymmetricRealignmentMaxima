@@ -24,6 +24,30 @@
           "value": "确定重排奇异值的初等对称函数在可分态上的最优界，并量化该界与相应迹范数约束下最优界之间的差距。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal dimensions, the highest order and equality at trace norm one are included. The exceptional dimension interval in the manuscript is open at both ends.",
+        "correspondence": {
+          "conclusion": "The target requires each candidate value to be attained and to bound every objective value in its feasible set. The manuscript separately requires an explicit formula or exact evaluation rule.",
+          "correspondence": "The objective values obtained from the paper’s realizable spectra are the image of the associated feasible matrices under the same symmetric objective.",
+          "definitions": "Density, finite tensor-product mixtures, product-basis realignment, the row Gram spectrum and the elementary symmetric objective follow pages two and three.",
+          "hypotheses": "The natural dimensions are at least two and ordered. The natural order runs from two to the square of the smaller dimension, inclusive.",
+          "reviewer": "site-review-fussUQHb0PJ9XzMrcX8glGPTB-iE2PBXzeTbFeV-mMM",
+          "scope": "The full original domain includes both published partial-formula regions. The cited fixed Trureturing theorem concerns the separate question about the strict comparison.",
+          "source_statement": "Problem One on page four of the fixed Li, Poon and Sze preprint asks for the actual values of the two maxima defined on page three."
+        },
+        "dependencies": "The target relies on Mathlib for matrix predicates, eigenspectra, elementary symmetric functions and greatest elements. The known partial formulas and strict comparison are contextual references.",
+        "domains": "Density matrices are complex and finite dimensional. Singular values, their sum, the symmetric objective and the two candidate extrema are real.",
+        "evidence": {
+          "audit_sha256": "136927ddde9c2c99dda829630490a474800bdecab2091f6e175cbc20772f3bf0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f9a79b44bb025288c9cccde7cf08572fcd85dd82dc77c74c5f663272e19d580"
+        },
+        "nonvacuity": "A standard basis product projector belongs to both feasible sets and its realignment has unit trace norm. Each objective image therefore contains a real value.",
+        "preparer": "site-publication-c1ec5c476adf9f0f90559d357de3bfb42c5bde2e",
+        "reviewer": "site-review-fussUQHb0PJ9XzMrcX8glGPTB-iE2PBXzeTbFeV-mMM",
+        "source_sha256": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625",
+        "target_digest": "2779f84885b935675955af1ea5afdb6dc08950795c2ed76932da435046959bff"
+      },
       "source": {
         "authors": [
           "C. Lupo",
@@ -36,7 +60,7 @@
         "revision": "c1ec5c476adf9f0f90559d357de3bfb42c5bde2e",
         "sha256": "28bcf032b3b950d6aa0d6d68a4767cb6cf3fb3ddd02281a337f8f9115c013625"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2779f84885b935675955af1ea5afdb6dc08950795c2ed76932da435046959bff"
     }
   }
